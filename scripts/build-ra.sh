@@ -41,10 +41,11 @@ export CC_wasm32_wasip1_threads=$WASI_SDK/bin/wasm32-wasip1-threads-clang AR_was
 # rustc_parse asserts rustc_lexer::UNICODE_VERSION == rustc_span::UNICODE_VERSION. rustc_lexer re-exports that
 # from the unicode-ident crate, rustc_span from unicode-width, and rustc_lexer also checks unicode-properties
 # against unicode-ident. rust-analyzer resolves its own workspace, so crates.io releases newer than rust
-# $RUST_REV's Cargo.lock (unicode-ident 1.0.27, unicode-width 0.2.3) bump the Unicode version and trip the
-# assert. Pin all three to rust $RUST_REV's locked versions so every Unicode table agrees.
+# $RUST_REV's Cargo.lock (unicode-ident 1.0.27, unicode-width 0.2.3, unicode-normalization 0.1.26) bump the Unicode version and trip the
+# assert. Pin all four to rust $RUST_REV's locked versions so every Unicode table rustc_parse checks agrees.
 cargo update -p unicode-ident --precise 1.0.24
 cargo update -p unicode-properties --precise 0.1.4
+cargo update -p unicode-normalization --precise 0.1.25
 UW=$(grep -A1 '^name = "unicode-width"$' Cargo.lock | grep -m1 -oE '0\.2\.[0-9]+')
 cargo update "unicode-width@${UW}" --precise 0.2.2
 
