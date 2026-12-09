@@ -38,6 +38,11 @@ export CARGO_PROFILE_RELEASE_DEBUG=false CARGO_PROFILE_RELEASE_STRIP=debuginfo C
 # Its C sources need the wasi-sdk compiler.
 export CC_wasm32_wasip1_threads=$WASI_SDK/bin/wasm32-wasip1-threads-clang AR_wasm32_wasip1_threads=$WASI_SDK/bin/ar
 
+# unicode-properties 0.1.5 (published 2026-10-31) bumps the Unicode version past rust $RUST_REV's in-tree
+# rustc_span tables, tripping rustc_parse's "rustc_lexer and rustc_span must use the same Unicode version"
+# const check. Pin it to 0.1.4 (the version in rust's own Cargo.lock) so the lexer and span tables agree.
+cargo update -p unicode-properties --precise 0.1.4
+
 echo "building rust-analyzer"
 cargo build --release --target $HOST --bin rust-analyzer --features mimalloc
 mkdir -p $OUT
