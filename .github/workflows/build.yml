@@ -216,3 +216,4 @@ jobs:
             --title "$TAG" \
             --notes "$NOTES" \
           || gh release upload "$TAG" release/* --clobber
+# re-register workflow on fork
